@@ -5,24 +5,79 @@ import { ExternalLink } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const experiences = [
+interface Role {
+  title: string;
+  date: string;
+  description?: string;
+}
+
+interface Experience {
+  org: string;
+  type?: string;
+  logo: string;
+  roles: Role[];
+}
+
+const experiences: Experience[] = [
   {
-    title: "Junior System Administrator",
-    org: "PT. Jetorbit Indonesia",
-    date: "May 2025 - Feb 2026",
-    description: "Managing server infrastructure and ensuring uptime. Implementing automated backup solutions and monitoring systems.",
-    logo: "/jetorbit.jpg",
+    org: "PT eBdesk Teknologi",
+    type: "Contract",
+    logo: "/ebdesk.png",
+    roles: [
+      {
+        title: "Site Reliability Engineer",
+        date: "Dec 2026 - Present",
+        description: "Running Kubernetes and CI/CD, operating Kafka, RabbitMQ, and PostgreSQL, and building data pipelines and a lakehouse on Lakekeeper. Also deploying models with vLLM on Kubernetes.",
+      },
+      {
+        title: "Data Center System Operator",
+        date: "Jul 2026 - Nov 2026",
+        description: "Maintained servers and hardware, managed Elasticsearch, and built one monitoring dashboard that covers the whole setup.",
+      },
+      {
+        title: "Site Reliability Engineer",
+        date: "May 2026 - Jul 2026",
+      },
+    ],
   },
   {
-    title: "Sistem Informasi Jaringan dan Aplikasi",
+    org: "PT Jetorbit Teknologi Indonesia",
+    type: "Internship",
+    logo: "/jetorbit.jpg",
+    roles: [
+      {
+        title: "Junior System Administrator",
+        date: "May 2025 - Feb 2026",
+        description: "Managed server infrastructure and uptime, and set up automated backups and monitoring.",
+      },
+    ],
+  },
+  {
     org: "SMK Negeri 2 Yogyakarta",
-    date: "2022 - 2026",
-    description: "Specializing in Linux administration, cloud networking, and infrastructure automation.",
     logo: "/smk2yk.jpeg",
+    roles: [
+      {
+        title: "Sistem Informasi Jaringan dan Aplikasi",
+        date: "2022 - 2026",
+        description: "Studied Linux administration, cloud networking, and infrastructure automation.",
+      },
+    ],
   },
 ];
 
 const certifications = [
+  {
+    title: "Belajar Dasar Google Cloud",
+    issuer: "Dicoding Indonesia",
+    link: "https://www.dicoding.com/certificates/4EXG3DO4DZRL",
+    logo: "/dicoding.png",
+  },
+  {
+    title: "Belajar Dasar AI",
+    issuer: "Dicoding Indonesia",
+    link: "https://www.dicoding.com/certificates/JMZVVRLJ3ZN9",
+    logo: "/dicoding.png",
+  },
   {
     title: "Belajar Jaringan Komputer untuk Pemula",
     issuer: "Dicoding Indonesia",
@@ -74,7 +129,7 @@ export function TimelineSection() {
 
           <ol className="relative ml-3 space-y-10 border-l border-neutral-200 dark:border-neutral-800">
             {experiences.map((item, index) => (
-              <li key={`${item.org}-${item.date}`}>
+              <li key={item.org}>
                 <BlurFade delay={0.4 + index * 0.1} inView>
                   <div className="relative pl-8">
                     <span
@@ -91,19 +146,34 @@ export function TimelineSection() {
                         sizes="80px"
                         className="h-12 w-auto shrink-0 rounded-lg bg-white object-contain"
                       />
-                      <div className="flex flex-col gap-1">
-                        <span className="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                          {item.date}
-                        </span>
-                        <h4 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
-                          {item.title}
-                        </h4>
-                        <p className="text-sm font-medium text-neutral-600 dark:text-neutral-300">
-                          {item.org}
-                        </p>
-                        <p className="mt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
-                          {item.description}
-                        </p>
+                      <div className="flex flex-col gap-3">
+                        <div>
+                          <h4 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                            {item.org}
+                          </h4>
+                          {item.type && (
+                            <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                              {item.type}
+                            </p>
+                          )}
+                        </div>
+                        <ul className="space-y-5">
+                          {item.roles.map((role) => (
+                            <li key={role.date}>
+                              <h5 className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+                                {role.title}
+                              </h5>
+                              <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
+                                {role.date}
+                              </p>
+                              {role.description && (
+                                <p className="mt-2 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">
+                                  {role.description}
+                                </p>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     </div>
                   </div>

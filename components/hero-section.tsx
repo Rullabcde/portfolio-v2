@@ -9,7 +9,7 @@ import { ShinyButton } from "@/components/ui/shiny-button";
 const GITHUB_URL = "https://github.com/Rullabcde";
 const EMAIL = "choirulrasyid09@gmail.com";
 
-const focusAreas = ["Linux", "Kubernetes", "CI/CD", "AWS"];
+const focusAreas = ["Linux", "Kubernetes", "CI/CD", "Data Pipeline"];
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -32,7 +32,7 @@ export function HeroSection() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
             </span>
-            Available for work
+            SRE at PT eBdesk Teknologi
           </div>
         </BlurFade>
 
@@ -54,9 +54,9 @@ export function HeroSection() {
 
         <BlurFade delay={0.4} inView>
           <p className="max-w-[600px] text-lg text-muted-foreground md:text-xl">
-            System Administrator &amp; DevOps Enthusiast.
-            <br className="hidden sm:block" /> Specializing in Linux, Cloud
-            Infrastructure, and Automation.
+            Site Reliability Engineer.
+            <br className="hidden sm:block" /> I look after Kubernetes, Kafka,
+            and a data lakehouse, from deployment to monitoring.
           </p>
         </BlurFade>
 

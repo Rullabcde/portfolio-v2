@@ -12,16 +12,20 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const siteConfig = {
   name: "Muhammad Choirul Rasyid",
-  title: "Muhammad Choirul Rasyid | System Administrator & DevOps Engineer",
-  description: "System Administrator & DevOps Enthusiast specializing in Linux, Kubernetes, CI/CD, and cloud infrastructure. Building reliable and scalable systems.",
+  title: "Muhammad Choirul Rasyid | Site Reliability Engineer",
+  description: "Site Reliability Engineer at PT eBdesk Teknologi. I work with Kubernetes, Kafka, CI/CD, data pipelines, and lakehouse infrastructure.",
   url: "https://www.choirulrasyid.my.id",
   ogImage: "/og-image.png",
   keywords: [
     "Muhammad Choirul Rasyid",
-    "System Administrator",
+    "Site Reliability Engineer",
+    "SRE",
     "DevOps Engineer",
     "Linux Administrator",
     "Kubernetes",
+    "Kafka",
+    "Data Pipeline",
+    "Lakehouse",
     "CI/CD",
     "Cloud Infrastructure",
     "AWS",
@@ -120,7 +124,12 @@ export default function RootLayout({
                 "@type": "Person",
                 name: "Muhammad Choirul Rasyid",
                 url: "https://www.choirulrasyid.my.id",
-                jobTitle: "System Administrator & DevOps Engineer",
+                jobTitle: "Site Reliability Engineer",
+                worksFor: {
+                  "@type": "Organization",
+                  name: "PT eBdesk Teknologi",
+                  url: "https://ebdesk.com",
+                },
                 sameAs: [
                   "https://www.linkedin.com/in/muhammad-choirul-rasyid/",
                   "https://github.com/Rullabcde",

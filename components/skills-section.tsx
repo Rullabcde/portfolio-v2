@@ -2,29 +2,28 @@
 
 import type { ComponentType } from "react";
 import {
-  SiAmazonwebservices,
-  SiAnsible,
+  SiApachekafka,
+  SiArgo,
   SiClickhouse,
-  SiCloudflare,
   SiDocker,
+  SiElasticsearch,
   SiGit,
   SiGithubactions,
   SiGitlab,
   SiGo,
   SiGrafana,
-  SiGnubash,
+  SiHarbor,
   SiHelm,
+  SiJenkins,
   SiKubernetes,
-  SiLinux,
   SiNextdotjs,
-  SiNginx,
   SiPostgresql,
   SiPrometheus,
   SiPython,
-  SiTerraform,
-  SiUbuntu,
+  SiRabbitmq,
 } from "react-icons/si";
-import { Activity, Boxes, Cloud, Code2, Server, Workflow } from "lucide-react";
+import { Activity, Boxes, Code2, Database, Workflow } from "lucide-react";
+import { LakekeeperIcon, VllmIcon } from "@/components/brand-icons";
 import BlurFade from "@/components/ui/blur-fade";
 
 type IconComponent = ComponentType<{ className?: string }>;
@@ -39,39 +38,34 @@ interface SkillGroup {
   icon: IconComponent;
   description: string;
   skills: Skill[];
+  className?: string;
 }
 
 const skillGroups: SkillGroup[] = [
   {
-    title: "Systems & Servers",
-    icon: Server,
-    description: "Day-to-day Linux administration and web serving.",
-    skills: [
-      { name: "Linux", icon: SiLinux },
-      { name: "Ubuntu", icon: SiUbuntu },
-      { name: "Nginx", icon: SiNginx },
-      { name: "Bash", icon: SiGnubash },
-    ],
-  },
-  {
     title: "Containers & Orchestration",
     icon: Boxes,
-    description: "Packaging, scheduling, and running workloads.",
+    description: "Running workloads, LLM serving included.",
+    className: "sm:max-lg:col-span-2",
     skills: [
       { name: "Docker", icon: SiDocker },
       { name: "Kubernetes", icon: SiKubernetes },
       { name: "Helm", icon: SiHelm },
+      { name: "vLLM", icon: VllmIcon },
     ],
   },
   {
-    title: "Cloud & Infrastructure",
-    icon: Cloud,
-    description: "Provisioning and managing infrastructure as code.",
+    title: "Data & Streaming",
+    icon: Database,
+    description: "Message brokers, databases, search, and the lakehouse.",
+    className: "lg:col-span-2",
     skills: [
-      { name: "AWS", icon: SiAmazonwebservices },
-      { name: "Terraform", icon: SiTerraform },
-      { name: "Ansible", icon: SiAnsible },
-      { name: "Cloudflare", icon: SiCloudflare },
+      { name: "Kafka", icon: SiApachekafka },
+      { name: "RabbitMQ", icon: SiRabbitmq },
+      { name: "Elasticsearch", icon: SiElasticsearch },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "ClickHouse", icon: SiClickhouse },
+      { name: "Lakekeeper", icon: LakekeeperIcon },
     ],
   },
   {
@@ -79,6 +73,9 @@ const skillGroups: SkillGroup[] = [
     icon: Workflow,
     description: "Pipelines from commit to production, with checks.",
     skills: [
+      { name: "Jenkins", icon: SiJenkins },
+      { name: "Argo CD", icon: SiArgo },
+      { name: "Harbor", icon: SiHarbor },
       { name: "GitHub Actions", icon: SiGithubactions },
       { name: "GitLab CI", icon: SiGitlab },
       { name: "Git", icon: SiGit },
@@ -101,8 +98,6 @@ const skillGroups: SkillGroup[] = [
       { name: "Python", icon: SiPython },
       { name: "Go", icon: SiGo },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "PostgreSQL", icon: SiPostgresql },
-      { name: "ClickHouse", icon: SiClickhouse },
     ],
   },
 ];
@@ -131,7 +126,12 @@ export function SkillsSection() {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, index) => (
-            <BlurFade key={group.title} delay={0.35 + index * 0.06} inView>
+            <BlurFade
+              key={group.title}
+              delay={0.35 + index * 0.06}
+              inView
+              className={group.className}
+            >
               <article className="group h-full rounded-2xl border border-neutral-200 bg-white p-5 transition-colors duration-300 hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900/40 dark:hover:border-neutral-700">
                 <div className="mb-4 flex items-start gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-600 transition-colors duration-300 group-hover:bg-neutral-900 group-hover:text-white dark:bg-neutral-800 dark:text-neutral-300 dark:group-hover:bg-neutral-100 dark:group-hover:text-neutral-900">
