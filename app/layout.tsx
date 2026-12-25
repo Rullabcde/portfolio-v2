@@ -14,7 +14,7 @@ const siteConfig = {
   name: "Muhammad Choirul Rasyid",
   title: "Muhammad Choirul Rasyid | System Administrator & DevOps Engineer",
   description: "System Administrator & DevOps Enthusiast specializing in Linux, Kubernetes, CI/CD, and cloud infrastructure. Building reliable and scalable systems.",
-  url: "https://rullabcd.my.id",
+  url: "https://www.choirulrasyid.my.id",
   ogImage: "/og-image.png",
   keywords: [
     "Muhammad Choirul Rasyid",
@@ -119,7 +119,7 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "Person",
                 name: "Muhammad Choirul Rasyid",
-                url: "https://rullabcd.my.id",
+                url: "https://www.choirulrasyid.my.id",
                 jobTitle: "System Administrator & DevOps Engineer",
                 sameAs: [
                   "https://www.linkedin.com/in/muhammad-choirul-rasyid/",
@@ -127,7 +127,7 @@ export default function RootLayout({
                   "https://instagram.com/rullabcd",
                   "https://medium.com/@muhammadchoirulrasyid",
                 ],
-                image: "https://rullabcd.my.id/og-image.png",
+                image: "https://www.choirulrasyid.my.id/og-image.png",
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Yogyakarta",
